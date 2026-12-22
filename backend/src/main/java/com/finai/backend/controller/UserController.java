@@ -14,7 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.CrossOrigin;
+//import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -80,6 +80,7 @@ public class UserController {
 
     @PostMapping("/login")
     public EncryptedPayload login(@RequestBody EncryptedPayload encryptedRequest) {
+        
         EncryptedExchange.Call<LoginRequest> call = exchange.open(encryptedRequest, LoginRequest.class);
         LoginRequest request = call.request();
         if (request.getEmail() == null || request.getEmail().isBlank() || request.getPassword() == null
